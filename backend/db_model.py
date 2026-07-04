@@ -1,12 +1,11 @@
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy import Column, Integer, String, Boolean
+from sqlalchemy import Column, Integer, String, Boolean,Float,CheckConstraint
 base = declarative_base()
 
 
-class babhani_hethar(base):
-    __tablename__ = "babhani_hethar"
+class bus_details(base):
+    __tablename__ = "bus_details"
 
-    id = Column(Integer,primary_key = True , autoincrement = True,index=True,)
-    name =  Column(String(50),nullable=False) 
-    age =   Column(Integer,nullable=False)
-    present = Column(Boolean, default=False) 
+    bussiness_id  = Column(Integer, primary_key=True, index=True)
+    bussiness_name = Column(String, nullable=False)
+    bussiness_rating = Column(Float,CheckConstraint('bussiness_rating>=1 AND bussiness_rating<=5'), nullable=False)

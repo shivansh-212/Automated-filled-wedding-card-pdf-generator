@@ -2,7 +2,7 @@ from fastapi import FastAPI,Depends,HTTPException,status
 from db import engine,session
 from models import user
 from schema import userdata,login
-from auth import hash_password,Verify_password,create_access_token
+from auth import hash_password,Verify_password,create_access_token,get_current_user
 from sqlalchemy.orm import Session
 import models
 
@@ -66,5 +66,13 @@ async def login_user(user_login:login,db:Session = Depends(database)):
             "token_type"        : "bearer" 
               }
 
+@app.get("/register/token",status_code=200)
+async def current_user(user:str = Depends(get_current_user),db:Session = Depends(database)):
+    user_data = db.query(user).filter(user.username == user).first()
+
+    if user_data is None:
+        raise HTTPException(status_code=404, detail="User is unauthorized")
+    
+    return {"message": "User is authorized", "username": user_data.username}
 
    

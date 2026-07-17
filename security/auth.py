@@ -1,6 +1,8 @@
 from pwdlib import PasswordHash
 from jose import jwt
 from datetime import datetime, timedelta, timezone
+from fastapi.security import OAuth2PasswordBearer
+from fastapi import Depends as depends
 
 hasher = PasswordHash.recommended()
 
@@ -33,6 +35,19 @@ def create_access_token(data : dict):
 
     return encode_jwt
 
+def Oauth2_schema():
+    return OAuth2PasswordBearer(tokenUrl="register/login")
+
+def get_current_user(token: str = depends(Oauth2_schema)):
+    try:
+        payload = jwt.decode(token, secret_key, algorithms=[ALGO])
+        username = payload.get("sub")
+        if username is None:
+            raise Exception("Invalid token")
+        return username
+    except Exception as e:
+        raise Exception("Invalid token") from e
+    
 
 
 
